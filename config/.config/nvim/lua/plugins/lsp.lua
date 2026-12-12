@@ -16,6 +16,8 @@ return {
 				-- go = {}, -- explicitly empty to ensure gopls handles it
 				-- Stylua for Lua files
 				lua = { "stylua" },
+				c = { "clang-format" },
+				cpp = { "clang-format" },
 				rust = { "rustfmt" },
 				terraform = { "terraform_fmt" },
 			},
@@ -76,7 +78,21 @@ return {
 				},
 			})
 
-			vim.lsp.enable({ "gopls", "rust_analyzer", "lua_ls", "ts_ls", "angularls", "html", "cssls", "pyright", "terraformls" })
+			local servers = {
+				"gopls",
+				"rust_analyzer",
+				"lua_ls",
+				"ts_ls",
+				"angularls",
+				"html",
+				"cssls",
+				"pyright",
+				"terraformls",
+			}
+			if vim.fn.executable("clangd") == 1 then
+				table.insert(servers, "clangd")
+			end
+			vim.lsp.enable(servers)
 
 			-- Create buffer-local LSP mappings when a language server attaches
 			vim.api.nvim_create_autocmd("LspAttach", {

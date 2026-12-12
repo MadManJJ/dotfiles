@@ -76,4 +76,15 @@ return {
 			vim.cmd.colorscheme("gruvbox-material")
 		end,
 	},
+	{
+		"idr4n/github-monochrome.nvim",
+		lazy = false,
+		priority = 1000,
+		opts = {},
+	},
+	{
+		"slugbyte/lackluster.nvim",
+		lazy = false,
+		priority = 1000,
+	},
 }

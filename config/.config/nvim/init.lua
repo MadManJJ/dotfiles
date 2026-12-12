@@ -2,7 +2,7 @@ require("config.options")
 require("config.keybinds")
 require("config.lazy")
 vim.opt.clipboard = "unnamedplus"
-vim.cmd([[colorscheme kanagawa-wave]])
+vim.cmd([[colorscheme monochrome]])
 vim.api.nvim_set_hl(0, "Normal", { bg = "none" })
 vim.api.nvim_set_hl(0, "NormalFloat", { bg = "none" })
 vim.api.nvim_set_hl(0, "NormalNC", { bg = "none" })
@@ -11,6 +11,7 @@ vim.opt.fileformats = { "unix", "dos" }
 vim.opt.termguicolors = true
 vim.opt_global.fileformat = "unix"
 vim.opt.background = "dark"
+vim.cmd("syntax enable")
 vim.keymap.set("n", "<leader>w", ":w<CR>", { desc = "Save file" })
 
 -- Shift + j and Shift + k will now use accelerated movement
