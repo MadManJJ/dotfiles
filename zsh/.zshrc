@@ -13,10 +13,11 @@ ZSH_THEME=""
 autoload -Uz vcs_info
 precmd() { vcs_info }
 
-MAIN_COLOR="#ebe99d"
+MAIN_COLOR="#ffffff"
+SECONDARY_COLOR="#8c8c8c"
 RED_COLOR="#85152a"
 
-PROMPT='%F{#ffffff}%n%f%F{'$MAIN_COLOR'}@%f%F{#ffffff}%m%f %F{#ffffff}%~%f %F{'$MAIN_COLOR'}$(git_prompt_info)%f %F{'$MAIN_COLOR'}$%f '
+PROMPT='%F{'$MAIN_COLOR'}%n%f%F{'$SECONDARY_COLOR'}@%f%F{'$MAIN_COLOR'}%m%f %F{'$MAIN_COLOR'}%~%f %F{'$SECONDARY_COLOR'}$(git_prompt_info)%f %F{'$SECONDARY_COLOR'}$%f '
 
 # Set list of themes to pick from when loading at random
 #
@@ -80,7 +81,7 @@ PROMPT='%F{#ffffff}%n%f%F{'$MAIN_COLOR'}@%f%F{#ffffff}%m%f %F{#ffffff}%~%f %F{'$
 # Example format: plugins=(rails git textmate ruby lighthouse)
 # Add wisely, as too many plugins slow down shell startup.
 plugins=(git zsh-autosuggestions)
-ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE="fg=$MAIN_COLOR"
+ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE="fg=$SECONDARY_COLOR"
 
 source $ZSH/oh-my-zsh.sh
 
@@ -118,6 +119,9 @@ bindkey '^N' autosuggest-accept
 # opencode
 export PATH=/home/spark/.opencode/bin:$PATH
 
+# lazygit
+alias lg="lazygit"
+
 alias docker-on='sudo systemctl start docker.socket docker.service'
 alias docker-off='sudo systemctl stop docker.service docker.socket'
 export PATH="$HOME/.local/bin:$PATH"
@@ -153,3 +157,10 @@ case ":$PATH:" in
   *":$PNPM_HOME/bin:"*) ;;
   *) export PATH="$PNPM_HOME/bin:$PATH" ;;
 esac
+export PATH="$(go env GOPATH)/bin:$PATH"
+
+# The next line updates PATH for the Google Cloud SDK.
+if [ -f '/home/spark/google-cloud-sdk/path.zsh.inc' ]; then . '/home/spark/google-cloud-sdk/path.zsh.inc'; fi
+
+# The next line enables shell command completion for gcloud.
+if [ -f '/home/spark/google-cloud-sdk/completion.zsh.inc' ]; then . '/home/spark/google-cloud-sdk/completion.zsh.inc'; fi
