@@ -1,6 +1,6 @@
-@define-color accent #ebe99d;
+@define-color accent #ffffff;
 @define-color fg #f6f1ea;
-@define-color bg #101010;
+@define-color bg #000000;
 @define-color bg-alt #252525;
 
 * {
@@ -28,7 +28,7 @@ window#waybar {
 #memory,
 #temperature {
   font-family: "JetBrainsMono Nerd Font";
-  color: @fg;
+  color: @accent;
 }
 
 #custom-notification,
