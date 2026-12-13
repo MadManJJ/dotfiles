@@ -3,6 +3,7 @@ require("config.keybinds")
 require("config.lazy")
 vim.opt.clipboard = "unnamedplus"
 vim.cmd([[colorscheme monochrome]])
+vim.opt.scrolloff = 8
 vim.api.nvim_set_hl(0, "Normal", { bg = "none" })
 vim.api.nvim_set_hl(0, "NormalFloat", { bg = "none" })
 vim.api.nvim_set_hl(0, "NormalNC", { bg = "none" })
