@@ -4,6 +4,7 @@ return {
 		"nvim-treesitter/nvim-treesitter",
 		"nvim-mini/mini.nvim",
 	},
+	ft = { "markdown" },
 	opts = {},
 	keys = {
 		{
